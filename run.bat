@@ -7,22 +7,17 @@ if not exist "upscaler.py" (
     exit /b 1
 )
 
-where py >nul 2>&1
+where pyw >nul 2>&1
 if %errorlevel% equ 0 (
-    py "upscaler.py"
+    start "" pyw "upscaler.py"
 ) else (
-    where python >nul 2>&1
+    where pythonw >nul 2>&1
     if %errorlevel% equ 0 (
-        python "upscaler.py"
+        start "" pythonw "upscaler.py"
     ) else (
         echo [ERROR] Python not found in PATH.
         pause
         exit /b 1
     )
 )
-
-if %errorlevel% neq 0 (
-    echo.
-    echo [ERROR] App exited with code %errorlevel%.
-    pause
-)
+exit /b 0
