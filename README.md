@@ -66,7 +66,7 @@ Double-click `run.bat` (or run `python upscaler.py` from a terminal).
 
 ## Troubleshooting
 
-- **"Missing required binary: ffmpeg / ffprobe"**: Make sure both `ffmpeg.exe` and `ffprobe.exe` (and `.dll` files for shared builds) are in the same folder as `upscaler.py` or on your system `PATH`.
+- **"Missing Dependencies" (`Missing required tool(s): ffmpeg / ffprobe`)**: Make sure both `ffmpeg.exe` and `ffprobe.exe` (and `.dll` files for shared builds) are in the same folder as `upscaler.py` or on your system `PATH`.
 - **Hardware encoder falls back to `libx264`**: Older GPUs may list `h264_nvenc`/`h264_qsv`/`h264_amf` without supporting them. The startup dry-run probe automatically detects this and safely selects `libx264`.
 - **Output folder error**: Verify the selected drive/folder exists and that you have write permission.
 
@@ -75,10 +75,11 @@ Double-click `run.bat` (or run `python upscaler.py` from a terminal).
 ## Author / Credits
 
 Created by **Zefrov | BRIGHT STAR ID**  
-GitHub: [https://github.com/zefrov](https://github.com/zefrov)
+GitHub: [https://github.com/zefrov/video-img-upscaler](https://github.com/zefrov/video-img-upscaler)
 
 ---
 
 ## License
 
 This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
+```[cite: 13, 14, 16]
