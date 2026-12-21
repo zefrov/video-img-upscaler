@@ -1,7 +1,7 @@
 """
 BRIGHT STAR ID - Image & Video Upscaler (v0.1)
 Author : Zefrov | BRIGHT STAR ID
-GitHub : https://github.com/zefrov
+GitHub : https://github.com/zefrov/video-img-upscaler
 License: MIT
 """
 
@@ -24,7 +24,7 @@ APP_NAME = "BRIGHT STAR ID — Image & Video Upscaler"
 VERSION = "v0.1"
 AUTHOR = "Zefrov"
 BRAND = "BRIGHT STAR ID"
-REPO_URL = "https://github.com/zefrov"
+REPO_URL = "https://github.com/zefrov/video-img-upscaler"
 
 BASE_DIR = Path(__file__).resolve().parent
 CONFIG_FILE = BASE_DIR / "config.json"
@@ -534,13 +534,16 @@ class App:
         with self.proc_lock:
             p = self.proc
         if p and p.poll() is None:
-            try:
-                p.terminate()
-                p.wait(timeout=3)
-            except subprocess.TimeoutExpired:
-                p.kill()
-            except Exception as e:
-                self.log(f"Kill error: {e}", "err")
+            def _stop_proc():
+                try:
+                    p.terminate()
+                    p.wait(timeout=3)
+                except subprocess.TimeoutExpired:
+                    p.kill()
+                except Exception as e:
+                    self.log(f"Kill error: {e}", "err")
+
+            threading.Thread(target=_stop_proc, daemon=True).start()
 
     # --- Video ---
     def _start_video(self):
